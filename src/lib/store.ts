@@ -1,0 +1,83 @@
+import { randomInt, randomUUID } from "node:crypto";
+import { EXAMS } from "./catalog.ts";
+import { db } from "./db.ts";
+import { QUESTION_BANK } from "./questions.ts";
+import { subjectMix } from "./score.ts";
+import { SUBJECTS, type OpenQuestion, type PracticeKind, type Question, type Subject } from "./types.ts";
+
+export function createAnalysis(examId: string, wrong: number[], unsolved: number[]) {
+  const id = randomUUID();
+  db()
+    .prepare("INSERT INTO analyses (id, exam_id, wrong, unsolved) VALUES (?, ?, ?, ?)")
+    .run(id, examId, JSON.stringify(wrong), JSON.stringify(unsolved));
+  return id;
+}
+
+export function getAnalysis(id: string) {
+  const row = db().prepare("SELECT * FROM analyses WHERE id = ?").get(id);
+  if (!row) return null;
+  return {
+    examId: row.exam_id as string,
+    wrong: JSON.parse(row.wrong as string) as number[],
+    unsolved: JSON.parse(row.unsolved as string) as number[],
+  };
+}
+
+function shuffle<T>(items: T[]) {
+  const list = [...items];
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = randomInt(i + 1);
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
+function pick(subject: Subject, count: number): Question[] {
+  return shuffle(QUESTION_BANK.filter((q) => q.subject === subject))
+    .slice(0, count)
+    .map(({ choices, ...q }) => {
+      const mixed = shuffle(choices);
+      return { ...q, choices: mixed, answer: mixed.indexOf(choices[0]) };
+    });
+}
+
+/** The questions are stored with the set, so later edits to the bank never change a graded result. */
+export function createPractice(kind: PracticeKind, target: string) {
+  let questions: Question[];
+  if (kind === "subject") {
+    questions = pick(target as Subject, 5);
+  } else {
+    const mix = subjectMix(EXAMS.find((e) => e.universityId === target)?.sections, 10);
+    questions = SUBJECTS.flatMap((s) => pick(s, mix[s]));
+  }
+  const id = randomUUID();
+  db()
+    .prepare("INSERT INTO practices (id, kind, target, questions) VALUES (?, ?, ?, ?)")
+    .run(id, kind, target, JSON.stringify(questions));
+  return id;
+}
+
+export function getPractice(id: string) {
+  const row = db().prepare("SELECT * FROM practices WHERE id = ?").get(id);
+  if (!row) return null;
+  return {
+    id,
+    kind: row.kind as PracticeKind,
+    target: row.target as string,
+    questions: JSON.parse(row.questions as string) as Question[],
+    answers: row.answers ? (JSON.parse(row.answers as string) as number[]) : null,
+  };
+}
+
+export function hideAnswers(questions: Question[]): OpenQuestion[] {
+  return questions.map(({ id, subject, instruction, passage, prompt, choices }) => ({
+    id, subject, instruction, passage, prompt, choices,
+  }));
+}
+
+/** Only the first submission counts: sending it again after a lost response changes nothing. */
+export function submitPractice(id: string, answers: number[]) {
+  db()
+    .prepare("UPDATE practices SET answers = ?, submitted_at = CURRENT_TIMESTAMP WHERE id = ? AND submitted_at IS NULL")
+    .run(JSON.stringify(answers), id);
+}

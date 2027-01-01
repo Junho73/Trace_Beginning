@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/* Design tokens from the Figma handoff. */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-white: #ffffff;
+  --color-black: #141414;
+  --color-page: #f8f9fa;
+  --color-gray-50: #f2f4f5;
+  --color-gray-100: #ebedef;
+  --color-gray-200: #dfe2e6;
+  --color-gray-300: #c3c7cc;
+  --color-gray-400: #a1a7ac;
+  --color-gray-500: #81878c;
+  --color-gray-600: #646a6f;
+  --color-gray-700: #404549;
+  --color-green-50: #e6fae8;
+  --color-green-200: #abeeb2;
+  --color-green-400: #54dd71;
+  --color-green-500: #00d352;
+  --color-green-700: #008d4c;
+  --color-green-800: #006b3e;
+  --color-pink-50: #ffebf9;
+  --color-pink-300: #ffa7eb;
+  --color-pink-500: #ff64e3;
+  --color-pink-700: #af3b9b;
+  --color-blue-50: #e6f4ff;
+  --color-blue-500: #008eff;
+
+  --font-sans: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+
+  --text-display: 40px;
+  --text-display--line-height: 52px;
+  --text-title1: 30px;
+  --text-title1--line-height: 52px;
+  --text-title2: 22px;
+  --text-title2--line-height: 30px;
+  --text-title3: 18px;
+  --text-title3--line-height: 26px;
+  --text-body: 16px;
+  --text-body--line-height: 26px;
+  --text-label: 15px;
+  --text-label--line-height: 22px;
+  --text-caption: 14px;
+  --text-caption--line-height: 20px;
+  --text-score: 48px;
+  --text-score--line-height: 52px;
+
+  --shadow-card: 0 0 5.3px #1111140a;
+  --shadow-floating: 0 4px 18px -5px #14141430;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-black);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+button,
+select,
+summary {
+  cursor: pointer;
+}
+
+:disabled {
+  cursor: not-allowed;
+}
+
+/* In the base layer, so a field that draws its own focus ring can turn this off. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-blue-500);
+    outline-offset: 2px;
+  }
+}
+
+@utility btn {
+  @apply flex h-13 items-center justify-center gap-2 rounded-lg px-6 text-body font-bold transition-colors disabled:border-transparent disabled:bg-gray-100 disabled:text-gray-500;
+}
+@utility btn-green {
+  @apply btn bg-green-500 text-page shadow-card enabled:hover:bg-green-400 enabled:active:bg-green-700 [a&]:hover:bg-green-400 [a&]:active:bg-green-700;
+}
+@utility btn-gray {
+  @apply btn bg-gray-100 text-gray-600 hover:bg-gray-200 active:bg-gray-300;
+}
+@utility btn-white {
+  @apply btn border border-gray-400 bg-white hover:border-gray-300 hover:bg-gray-100 active:bg-gray-200;
+}
+/* White at rest, green while its card (`group`) is hovered or focused. */
+@utility btn-card {
+  @apply btn border border-gray-400 bg-white group-focus-within:border-green-500 group-focus-within:bg-green-500 group-focus-within:text-page group-hover:border-green-500 group-hover:bg-green-500 group-hover:text-page active:bg-green-700 disabled:border-transparent disabled:bg-gray-100 disabled:text-gray-500;
+}
+@utility card {
+  @apply rounded-xl bg-white shadow-card;
+}
+@utility page {
+  @apply mx-auto w-full max-w-[1060px] px-5 pt-10 pb-16 md:pt-12;
+}
+
+@keyframes walk {
+  from { width: 4%; }
+  to { width: 92%; }
+}
+
+.walk {
+  animation: walk 6s cubic-bezier(0.1, 0.7, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
