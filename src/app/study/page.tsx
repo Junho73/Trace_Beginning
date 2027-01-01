@@ -8,7 +8,7 @@ export default function StudyPage() {
   return (
     <div className="page">
       <h1 className="mb-8 text-title2 font-semibold md:text-title1">어떤 방식으로 연습할까요?</h1>
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <section className={CARD}>
           <CardImage name="img_practice_school" height={232} />
           <div className="p-6 pb-8">

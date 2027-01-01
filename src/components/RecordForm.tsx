@@ -11,12 +11,11 @@ const MARKS: { mark: Mark; label: string; icon: string; on: string }[] = [
   { mark: "unsolved", label: "미풀이", icon: "border border-dashed border-gray-600", on: "border-gray-500 bg-white font-bold" },
 ];
 
-export function RecordForm({ examId, count }: { examId: string; count: number }) {
+export function RecordForm({ examId, numbers }: { examId: string; numbers: number[] }) {
   const router = useRouter();
   const [mode, setMode] = useState<Mark>("wrong");
   const [marks, setMarks] = useState<Record<number, Mark | undefined>>({});
   const [state, setState] = useState<"idle" | "confirm" | "sending" | "failed">("idle");
-  const numbers = Array.from({ length: count }, (_, i) => i + 1);
   const having = (mark: Mark) => numbers.filter((n) => marks[n] === mark);
 
   async function grade() {
@@ -75,12 +74,12 @@ export function RecordForm({ examId, count }: { examId: string; count: number })
         disabled={state === "sending"}
         onClick={() => (numbers.some((n) => marks[n]) ? grade() : setState("confirm"))}
       >
-        {count}문항 채점하기
+        {numbers.length}문항 채점하기
       </button>
       {state === "confirm" && (
-        <Popup title="전부 맞았나요?" text={`선택한 문항이 없어 ${count}문항 모두 정답으로 처리돼요.`} onClose={() => setState("idle")}>
+        <Popup title="전부 맞았나요?" text={`선택한 문항이 없어 ${numbers.length}문항 모두 정답으로 처리돼요.`} onClose={() => setState("idle")}>
           <button className="btn-gray w-[150px]" onClick={() => setState("idle")}>취소</button>
-          <button className="btn-green flex-1 px-2" onClick={grade}>{count}문항 채점하기</button>
+          <button className="btn-green flex-1 px-2" onClick={grade}>{numbers.length}문항 채점하기</button>
         </Popup>
       )}
       {state === "failed" && (

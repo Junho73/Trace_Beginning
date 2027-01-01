@@ -12,6 +12,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko">
       <body>
+        <p className="flex h-(--notice) items-center justify-center bg-green-50 px-4 text-center text-[13px] leading-[18px] font-medium text-green-800">
+          <span><span className="inline-block">해당 사이트는 초기 배포판입니다.</span> <span className="inline-block">정식 배포는 1월 16일입니다.</span></span>
+        </p>
         <Header />
         <main>{children}</main>
       </body>

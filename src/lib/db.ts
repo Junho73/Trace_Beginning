@@ -27,6 +27,9 @@ function open() {
       submitted_at TEXT
     ) STRICT;
   `);
+  // Added after the first release: `{ answers, key }` when the server graded the answers.
+  const columns = db.prepare("PRAGMA table_info(analyses)").all();
+  if (!columns.some((c) => c.name === "graded")) db.exec("ALTER TABLE analyses ADD COLUMN graded TEXT");
   return db;
 }
 

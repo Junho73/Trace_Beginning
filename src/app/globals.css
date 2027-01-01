@@ -51,6 +51,17 @@
   --shadow-floating: 0 4px 18px -5px #14141430;
 }
 
+/* Height of the notice and the header together. The notice takes two lines on phones. */
+:root {
+  --notice: 48px;
+  --top: calc(var(--notice) + 82px);
+}
+@media (width >= 40rem) {
+  :root {
+    --notice: 36px;
+  }
+}
+
 body {
   background: var(--color-page);
   color: var(--color-black);

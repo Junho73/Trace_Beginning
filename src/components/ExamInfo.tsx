@@ -10,7 +10,7 @@ export function UniversityLogo({ id, size }: { id: string; size: number }) {
 }
 
 export function ExamInfo({ exam }: { exam: Exam }) {
-  const facts = [`${exam.year}학년도`, exam.admission, exam.paper, `${exam.questionCount}문항`];
+  const facts = [`${exam.year}학년도`, `전형 ${exam.admission}`, exam.paper, `${exam.subjects.length}문항`];
   return (
     <ul className="mt-2 flex flex-wrap items-center gap-y-1 text-body text-gray-700">
       <li className="flex items-center gap-2 pr-4 font-medium text-black">
