@@ -29,7 +29,7 @@ export function analyzeExam(exam: Pick<Exam, "subjects" | "first">, wrong: numbe
       rate: percent(correct, own.size), wrongRate: percent(missed, own.size),
     };
   }).filter((s) => s.total > 0);
-  const lowest = subjects.reduce((a, b) => (b.rate < a.rate ? b : a));
+  const lowest = subjects.reduce((a, b) => (b.correct / b.total < a.correct / a.total ? b : a));
   const correct = numbers.length - wrong.length - unsolved.length;
   return {
     score: percent(correct, numbers.length),

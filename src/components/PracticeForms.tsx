@@ -21,6 +21,8 @@ export function useStartPractice() {
   async function start(next: Request) {
     if (busy.current) return;
     busy.current = true;
+    // The waiting screen starts below the header, so the header has to be in view.
+    window.scrollTo(0, 0);
     setRequest(next);
     setFailed(false);
     try {

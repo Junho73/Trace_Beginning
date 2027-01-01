@@ -23,6 +23,12 @@ test("a perfect paper has no weakest subject", () => {
   assert.equal(result.weakest, null);
 });
 
+test("the weakest subject is chosen before rounding", () => {
+  // 어휘 2/15 = 13.3%, 문법 1/8 = 12.5%: both are shown as 13%.
+  const wrong = Array.from({ length: 23 }, (_, i) => i + 1).filter((n) => ![1, 2, 16].includes(n));
+  assert.equal(analyzeExam({ subjects: "V".repeat(15) + "G".repeat(8) }, wrong, []).weakest, "grammar");
+});
+
 test("subjects can be mixed, missing, or start at a later number", () => {
   const result = analyzeExam({ subjects: "VRVR", first: 2 }, [4], [5]);
   assert.deepEqual(result.subjects.map((s) => [s.subject, s.rate]), [["vocabulary", 50], ["reading", 50]]);
@@ -59,6 +65,7 @@ test("every listed exam and answer key is well formed", () => {
     const e = EXAMS.find((e) => e.id === id);
     assert.ok(e && key, id);
     assert.equal(key.answers.length, e.subjects.length, id);
+    assert.match(key.answers, /[1-5]/, id);
     assert.ok([...key.answers].every((a) => Number(a) <= e.choiceCount), id);
     if (key.source === "official") assert.ok(!key.answers.includes("0"), id);
   }
