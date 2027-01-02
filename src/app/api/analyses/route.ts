@@ -1,6 +1,6 @@
 import { findExam } from "@/lib/catalog";
 import { allowCreate, readJson, tooMany } from "@/lib/guard";
-import { ANSWER_KEYS } from "@/lib/keys";
+import { answerKey } from "@/lib/keys";
 import { checkAnswers, checkMarks, gradeExam } from "@/lib/score";
 import { createAnalysis } from "@/lib/store";
 
@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     if (!allowCreate()) return tooMany();
     return Response.json({ id: createAnalysis(exam.id, { wrong, unsolved }) }, { status: 201 });
   }
-  const key = ANSWER_KEYS[exam.id];
+  const key = answerKey(exam.id);
   const error = key ? checkAnswers(exam, answers) : "this exam has no answer key";
   if (!key || error) return Response.json({ error }, { status: 400 });
   if (!allowCreate()) return tooMany();

@@ -1,24 +1,41 @@
-import type { AnswerKey } from "./types.ts";
+import { readFileSync, statSync } from "node:fs";
+import path from "node:path";
+import { findExam } from "./catalog.ts";
+import { DATA_DIR } from "./data-dir.ts";
+import { choicesAt, keyAt } from "./score.ts";
+import type { AnswerKey, Exam } from "./types.ts";
 
-// Import this only from server code: client components must not ship every answer key.
-// "official" is copied from the university's own answer sheet. "trace" is our own solution: two AI models solved the
-// paper separately and only matching answers, or ones settled by a further check, are kept. 0 means not confirmed.
-export const ANSWER_KEYS: Record<string, AnswerKey | undefined> = {
-  "dankook-2026": { source: "official", answers: "4433434311312412444222312323131241121431" },
-  "konkuk-2026": { source: "trace", answers: "3143145331425212341551225413254532533543" },
-  "kyunghee-2026": { source: "trace", answers: "1355231215433423434512335552244541435434" },
-  "kwangwoon-2026": { source: "trace", answers: "3541212413553432143551231452325434121452" },
-  "dongguk-2026": { source: "trace", answers: "5432354324542455331152141143110314223154" },
-  "myongji-2026": { source: "trace", answers: "321422042424311343323121413114" },
-  "uos-2026": { source: "trace", answers: "221134324241423122334140242434" },
-  "sejong-2026": { source: "trace", answers: "242243314212221332114342441312344333431242243133323424243123" },
-  "sookmyung-2026": { source: "trace", answers: "113242151542314535423534223143245" },
-  "soongsil-2026": { source: "trace", answers: "33422414143113112323243232424134213113232124344132" },
-  "ajou-2026": { source: "trace", answers: "44431452331241153352224253425543541115131533123324" },
-  "inha-2026": { source: "trace", answers: "1225321452452435444135152534253242322151" },
-  "cau-2026": { source: "trace", answers: "2213214343322231144143121322323144134421" },
-  "hufs-2026": { source: "trace", answers: "22433314432143311432312234144222131234112341221441" },
-  "hansung-2026": { source: "trace", answers: "11343314421232312214313234131442232314311244442224" },
-  "hanyang-2026": { source: "trace", answers: "4121243432325451542354435312544152415432" },
-  "hongik-2026": { source: "trace", answers: "4134234241213114113234121232434432421323" },
-};
+// Answer keys and answer sheets are documents we share through the API. They live in the data folder of the server
+// and must never be committed: this repository is public. Use this file only from server code.
+// keys.json is `{ [examId]: AnswerKey }`. It is read on every call, so a corrected file works without a restart.
+
+export function isValidKey(exam: Pick<Exam, "subjects" | "choiceCount" | "bank" | "first">, key: AnswerKey | undefined): key is AnswerKey {
+  return (
+    typeof key?.answers === "string" &&
+    (key.source === "trace" || (key.source === "official" && !key.answers.includes("0"))) &&
+    /^[0-9a-z]*[1-9a-z][0-9a-z]*$/.test(key.answers) &&
+    key.answers.length === exam.subjects.length &&
+    [...key.answers].every((_, i) => keyAt(key.answers, i) <= choicesAt(exam, i))
+  );
+}
+
+/** undefined when there is no usable key: the exam then offers self-marking only. */
+export function answerKey(examId: string): AnswerKey | undefined {
+  const exam = findExam(examId);
+  if (!exam) return undefined;
+  try {
+    const key = (JSON.parse(readFileSync(path.join(DATA_DIR, "keys.json"), "utf8")) as Record<string, AnswerKey>)[examId];
+    return isValidKey(exam, key) ? key : undefined;
+  } catch (error) {
+    // A missing or half-written file must not take the exam pages down.
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") console.error("keys.json cannot be read", error);
+    return undefined;
+  }
+}
+
+/** Path of the PDF answer sheet, or undefined. Withdrawing the key also withdraws the sheet. Only ids from the catalog ever reach the file system. */
+export function answerSheet(examId: string): string | undefined {
+  if (!answerKey(examId)) return undefined;
+  const file = path.join(DATA_DIR, "answer-sheets", `${examId}.pdf`);
+  return statSync(file, { throwIfNoEntry: false })?.isFile() ? file : undefined;
+}

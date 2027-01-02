@@ -119,6 +119,12 @@ summary {
   animation: walk 6s cubic-bezier(0.1, 0.7, 0.3, 1) both;
 }
 
+/* Answer sheets are saved as PDF from the browser's print dialog. */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: white; print-color-adjust: exact; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0s !important;

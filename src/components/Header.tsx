@@ -20,7 +20,7 @@ export function Header() {
       active ? "border-black" : "border-transparent text-gray-500 hover:text-black"
     }`;
   return (
-    <header className="relative z-30 flex h-[82px] justify-between border-b border-gray-200 bg-page px-5 md:px-12">
+    <header className="relative z-30 flex h-[82px] justify-between border-b border-gray-200 bg-page px-5 print:hidden md:px-12">
       <Link href="/" className="flex items-center gap-1.5 self-center" aria-label="편입 TRACE 홈">
         <Wordmark />
         {path === "/" && (

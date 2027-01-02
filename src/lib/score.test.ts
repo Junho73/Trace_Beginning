@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { EXAMS, findUniversity, resolveUniversity } from "./catalog.ts";
-import { ANSWER_KEYS } from "./keys.ts";
 import { QUESTION_BANK } from "./questions.ts";
-import { analyzeExam, checkAnswers, checkMarks, gradeExam, gradedOnly, gradePractice, subjectMix } from "./score.ts";
+import { analyzeExam, analyzeTypes, checkAnswers, checkMarks, gradeExam, gradedOnly, gradePractice, subjectMix } from "./score.ts";
 import { DONT_KNOW, SUBJECTS, type Question } from "./types.ts";
 
 // 어휘 1~8, 문법 9~16, 논리 17~21, 독해 22~33
@@ -34,6 +33,13 @@ test("subjects can be mixed, missing, or start at a later number", () => {
   assert.deepEqual(result.subjects.map((s) => [s.subject, s.rate]), [["vocabulary", 50], ["reading", 50]]);
 });
 
+test("types are listed weakest first, without ungraded questions", () => {
+  const paper = { types: "aaceg", subjects: "VVG-R", first: 2 };
+  const types = analyzeTypes(paper, [4], [3]);
+  assert.deepEqual(types.map((t) => [t.type, t.correct, t.total, t.rate]), [["c", 0, 1, 0], ["a", 1, 2, 50], ["g", 1, 1, 100]]);
+  assert.deepEqual([types[0].missed, types[1].blank], [[4], [3]]);
+});
+
 test("invalid marks are rejected", () => {
   assert.equal(checkMarks(exam, [1, 33], [2]), null);
   for (const [wrong, unsolved] of [[[0], []], [[34], []], [[1.5], []], [["1"], []], [[1], [1]], [[2, 2], []], [null, []]]) {
@@ -54,20 +60,14 @@ test("answers are graded, and questions without a confirmed answer are left out"
   assert.deepEqual(result.subjects.map((s) => s.subject), ["vocabulary", "reading"]);
 });
 
-test("every listed exam and answer key is well formed", () => {
+test("every listed exam is well formed", () => {
   assert.equal(new Set(EXAMS.map((e) => e.id)).size, EXAMS.length);
   for (const e of EXAMS) {
     assert.ok(findUniversity(e.universityId), e.id);
     assert.match(e.subjects, /^[VGLR]+$/, e.id);
-    assert.match(new URL(e.officialUrl).hostname, /\.(ac\.kr|edu)$/, e.id);
-  }
-  for (const [id, key] of Object.entries(ANSWER_KEYS)) {
-    const e = EXAMS.find((e) => e.id === id);
-    assert.ok(e && key, id);
-    assert.equal(key.answers.length, e.subjects.length, id);
-    assert.match(key.answers, /[1-5]/, id);
-    assert.ok([...key.answers].every((a) => Number(a) <= e.choiceCount), id);
-    if (key.source === "official") assert.ok(!key.answers.includes("0"), id);
+    assert.match(e.types, /^[a-m]+$/, e.id);
+    assert.equal(e.types.length, e.subjects.length, e.id);
+    if (e.officialUrl) assert.match(new URL(e.officialUrl).hostname, /\.(ac\.kr|edu)$/, e.id);
   }
 });
 

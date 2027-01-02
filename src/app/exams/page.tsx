@@ -60,10 +60,10 @@ export default async function ExamsPage({ searchParams }: PageProps<"/exams">) {
       ) : (
         <EmptyState
           title="검색 결과가 없습니다"
-          text={year || admission ? "다른 검색어를 입력하거나 학년도·전형 필터를 변경해 주세요." : "대학이 공식 홈페이지에 공개한 영어 기출을 아직 확인하지 못했어요."}
+          text={year || admission ? "다른 검색어를 입력하거나 학년도·전형 필터를 변경해 주세요." : "이 대학의 영어 기출은 아직 준비하지 못했어요."}
         />
       )}
-      <p className="mt-6 text-caption text-gray-600">대학 입학처가 공개한 가장 최근 영어 시험이에요. 전형이 ‘구분 없음’이면 공식 게시글에 전형 구분이 없는 시험이에요.</p>
+      <p className="mt-6 text-caption text-gray-600">최근 4개년 인문계 영어 시험이에요. 확인하지 못한 학년도는 빠져 있어요. 전형이 ‘구분 없음’이면 시험지에 일반·학사 구분이 없는 시험이에요.</p>
     </div>
   );
 }

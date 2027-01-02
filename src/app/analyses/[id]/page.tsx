@@ -3,8 +3,9 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ExamInfo } from "@/components/ExamInfo";
 import { SubjectPracticeForm, UniversityPracticeForm } from "@/components/PracticeForms";
+import { TypeAnalysis } from "@/components/TypeAnalysis";
 import { findExam, findUniversity } from "@/lib/catalog";
-import { analyzeExam, gradedOnly, questionNumbers } from "@/lib/score";
+import { analyzeExam, analyzeTypes, gradedOnly, keyAt, questionNumbers } from "@/lib/score";
 import { getAnalysis } from "@/lib/store";
 import { KEY_SOURCE, SUBJECTS, SUBJECT_LABEL } from "@/lib/types";
 
@@ -15,7 +16,8 @@ export default async function AnalysisPage({ params }: PageProps<"/analyses/[id]
   const exam = saved && findExam(saved.examId);
   if (!saved || !exam) notFound();
   const { graded } = saved;
-  const result = analyzeExam(graded ? gradedOnly(exam, graded.key.answers) : exam, saved.wrong, saved.unsolved);
+  const scored = graded ? gradedOnly(exam, graded.key.answers) : exam;
+  const result = analyzeExam(scored, saved.wrong, saved.unsolved);
   const counts = [
     { label: "정답", value: result.correct, icon: <Image src="/img/ic_result_correct.svg" alt="" width={20} height={20} loading="eager" /> },
     { label: "미풀이", value: result.unsolved, icon: <span className="h-1 w-4 rounded bg-gray-600" /> },
@@ -85,6 +87,8 @@ export default async function AnalysisPage({ params }: PageProps<"/analyses/[id]
         </table>
       </section>
 
+      <TypeAnalysis types={analyzeTypes(scored, saved.wrong, saved.unsolved)} />
+
       {graded && (
         <section className="card mt-6 p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4">
@@ -97,7 +101,7 @@ export default async function AnalysisPage({ params }: PageProps<"/analyses/[id]
           <ol className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
             {questionNumbers(exam).map((n, i) => {
               const picked = graded.answers[i];
-              const answer = Number(graded.key.answers[i]);
+              const answer = keyAt(graded.key.answers, i);
               const [label, look] =
                 !answer ? ["제외", "border-gray-200 bg-white"]
                 : !picked ? ["미풀이", "border-dashed border-gray-500 bg-gray-50"]

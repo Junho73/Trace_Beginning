@@ -1,8 +1,7 @@
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-
-export const DATA_DIR = process.env.DATA_DIR ?? path.join(process.cwd(), "data");
+import { DATA_DIR } from "./data-dir.ts";
 
 function open() {
   mkdirSync(DATA_DIR, { recursive: true });

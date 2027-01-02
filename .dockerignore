@@ -3,4 +3,17 @@
 node_modules
 data
 .env*
-*.pdf
+# documents never go into the image; the server reads them from the data volume
+**/keys.json
+**/answer-sheets
+**/*.pdf
+**/*.hwp
+**/*.hwpx
+**/*.doc
+**/*.docx
+**/*.ppt
+**/*.pptx
+**/*.xls
+**/*.xlsx
+**/*.csv
+**/*.zip
