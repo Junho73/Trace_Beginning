@@ -8,7 +8,7 @@ export function TypeAnalysis({ types }: { types: ReturnType<typeof analyzeTypes>
     <section className="card mt-6 p-6">
       <h2 className="text-title2 font-bold">유형별 분석</h2>
       <p className="mt-1 text-label text-gray-700">
-        {weak.length ? <>먼저 복습할 유형은 <strong>{weak.map((t) => t.label).join(", ")}</strong>이에요.</> : "모든 유형을 맞혔어요."}
+        {weak.length ? <>먼저 복습할 유형: <strong>{weak.map((t) => t.label).join(", ")}</strong></> : "모든 유형을 맞혔어요."}
       </p>
       <ul className="mt-5 grid gap-x-10 gap-y-5 md:grid-cols-2">
         {types.map((t) => {
