@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ADMISSIONS, YEARS, resolveUniversity } from "@/lib/catalog";
+import { rememberUniversity } from "@/lib/recent";
 import { UniversityField } from "./UniversityField";
 
 export function ExamFilter({ university, year, admission }: { university: string; year: string; admission: string }) {
@@ -21,6 +22,7 @@ export function ExamFilter({ university, year, admission }: { university: string
       onSubmit={(e) => {
         e.preventDefault();
         if (!match) return;
+        rememberUniversity(match.id);
         const query = new URLSearchParams({ university: match.id });
         if (selectedYear) query.set("year", selectedYear);
         if (selectedAdmission) query.set("admission", selectedAdmission);

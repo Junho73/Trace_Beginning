@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { EXAMS, findUniversity, resolveUniversity } from "./catalog.ts";
+import { EXAMS, findUniversity, resolveUniversity, searchUniversities } from "./catalog.ts";
 import { analyzeExam, analyzeTypes, checkAnswers, checkMarks, gradeExam, gradedOnly, gradePractice, subjectMix } from "./score.ts";
 import { DONT_KNOW, SUBJECTS, type Question } from "./types.ts";
 
@@ -90,4 +90,10 @@ test("typed text resolves to one university or none", () => {
   assert.equal(resolveUniversity(" 고려대 ")?.id, "korea");
   assert.equal(resolveUniversity("세종캠")?.id, "korea-sejong");
   for (const text of ["", "대학교", "고려대학원"]) assert.equal(resolveUniversity(text), undefined);
+});
+
+test("search lists only what was typed, and nothing before typing", () => {
+  assert.deepEqual(searchUniversities(" "), []);
+  assert.deepEqual(searchUniversities("서울").map((u) => u.shortName), ["서울대", "서울과기대", "서울시립대", "서울여대"]);
+  assert.equal(resolveUniversity("서울"), undefined);
 });
