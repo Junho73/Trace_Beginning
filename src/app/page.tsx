@@ -5,7 +5,7 @@ import { HomeSearch } from "@/components/HomeSearch";
 
 export default function Home() {
   return (
-    <div className="relative flex h-[calc(100dvh-82px)] min-h-[700px] flex-col items-center overflow-hidden px-5 pt-20 md:pt-[140px]">
+    <div className="relative flex h-[calc(100dvh-var(--top))] min-h-[700px] flex-col items-center overflow-hidden px-5 pt-20 md:pt-[140px] [@media(height<=500px)]:pt-6">
       <Image src="/img/bg_curves.svg" alt="" fill className="object-cover object-bottom" priority />
       <Image
         src="/img/img_character.svg" alt="" width={756} height={311} priority

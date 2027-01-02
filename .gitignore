@@ -41,6 +41,18 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local database and uploaded PDFs (the repository is public)
+# documents and answers: this repository is public, so they stay on the server and are served by the API
 /data/
+keys.json
+answer-sheets/
 *.pdf
+*.hwp
+*.hwpx
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.xls
+*.xlsx
+*.csv
+*.zip

@@ -51,6 +51,17 @@
   --shadow-floating: 0 4px 18px -5px #14141430;
 }
 
+/* Height of the notice and the header together. The notice takes two lines on phones. */
+:root {
+  --notice: 48px;
+  --top: calc(var(--notice) + 82px);
+}
+@media (width >= 40rem) {
+  :root {
+    --notice: 36px;
+  }
+}
+
 body {
   background: var(--color-page);
   color: var(--color-black);
@@ -106,6 +117,12 @@ summary {
 
 .walk {
   animation: walk 6s cubic-bezier(0.1, 0.7, 0.3, 1) both;
+}
+
+/* Answer sheets are saved as PDF from the browser's print dialog. */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: white; print-color-adjust: exact; }
 }
 
 @media (prefers-reduced-motion: reduce) {

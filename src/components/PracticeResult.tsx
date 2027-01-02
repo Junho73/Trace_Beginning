@@ -41,15 +41,15 @@ export function PracticeResult({ kind, target, name, questions, answers }: {
 
       <h2 className="mt-12 mb-4 text-title2 font-bold">내 답과 정답 · 전체 문항 해설</h2>
       <div className="card overflow-x-auto">
-        <table className="w-full min-w-[760px] text-left text-label">
+        <table className="w-full text-left max-md:block max-md:*:block text-label">
           <thead className="border-b border-gray-200 bg-gray-50">
-            <tr className="h-[50px] *:px-3 *:font-bold">
-              <th className="w-20 text-center">문항</th><th className="w-24">영역</th><th className="w-28">채점</th><th className="w-28">내 답</th><th className="w-24">정답</th><th>짧은 정답 해설</th>
+            <tr className="h-[50px] *:px-3 *:font-bold max-md:grid max-md:grid-cols-5 max-md:items-center max-md:text-center max-md:*:w-auto max-md:*:px-1">
+              <th className="w-20 text-center">문항</th><th className="w-24">영역</th><th className="w-28">채점</th><th className="w-28">내 답</th><th className="w-24">정답</th><th className="max-md:sr-only">짧은 정답 해설</th>
             </tr>
           </thead>
           <tbody>
             {result.rows.map((row, i) => (
-              <tr key={row.id} className="border-t border-gray-100 align-top *:px-3 *:py-3">
+              <tr key={row.id} className="border-t border-gray-100 align-top *:px-3 *:py-3 max-md:grid max-md:grid-cols-5 max-md:justify-items-center max-md:*:px-1">
                 <td className="text-center font-bold">{i + 1}</td>
                 <td>{SUBJECT_LABEL[row.subject]}</td>
                 <td>
@@ -59,7 +59,7 @@ export function PracticeResult({ kind, target, name, questions, answers }: {
                 </td>
                 <td>{row.picked === DONT_KNOW ? <span className="text-caption">모르겠어요</span> : <Circled n={row.picked + 1} />}</td>
                 <td><Circled n={row.answer + 1} /></td>
-                <td>
+                <td className="max-md:col-span-5 max-md:w-full max-md:!px-4 max-md:pt-0">
                   {row.explanation}
                   <details className="mt-1 text-gray-600">
                     <summary className="text-caption">문제 다시 보기</summary>

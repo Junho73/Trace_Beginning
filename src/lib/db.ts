@@ -1,8 +1,7 @@
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-
-export const DATA_DIR = process.env.DATA_DIR ?? path.join(process.cwd(), "data");
+import { DATA_DIR } from "./data-dir.ts";
 
 function open() {
   mkdirSync(DATA_DIR, { recursive: true });
@@ -27,6 +26,9 @@ function open() {
       submitted_at TEXT
     ) STRICT;
   `);
+  // Added after the first release: `{ answers, key }` when the server graded the answers.
+  const columns = db.prepare("PRAGMA table_info(analyses)").all();
+  if (!columns.some((c) => c.name === "graded")) db.exec("ALTER TABLE analyses ADD COLUMN graded TEXT");
   return db;
 }
 

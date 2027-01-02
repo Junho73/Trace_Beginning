@@ -3,13 +3,16 @@ import { EXAMS } from "./catalog.ts";
 import { db } from "./db.ts";
 import { QUESTION_BANK } from "./questions.ts";
 import { subjectMix } from "./score.ts";
-import { SUBJECTS, type OpenQuestion, type PracticeKind, type Question, type Subject } from "./types.ts";
+import { SUBJECTS, type AnswerKey, type OpenQuestion, type PracticeKind, type Question, type Subject } from "./types.ts";
 
-export function createAnalysis(examId: string, wrong: number[], unsolved: number[]) {
+type Marks = { wrong: number[]; unsolved: number[] };
+
+/** The key is stored with the result, so a corrected key never changes what was graded earlier. */
+export function createAnalysis(examId: string, { wrong, unsolved }: Marks, graded?: { answers: number[]; key: AnswerKey }) {
   const id = randomUUID();
   db()
-    .prepare("INSERT INTO analyses (id, exam_id, wrong, unsolved) VALUES (?, ?, ?, ?)")
-    .run(id, examId, JSON.stringify(wrong), JSON.stringify(unsolved));
+    .prepare("INSERT INTO analyses (id, exam_id, wrong, unsolved, graded) VALUES (?, ?, ?, ?, ?)")
+    .run(id, examId, JSON.stringify(wrong), JSON.stringify(unsolved), graded ? JSON.stringify(graded) : null);
   return id;
 }
 
@@ -20,6 +23,7 @@ export function getAnalysis(id: string) {
     examId: row.exam_id as string,
     wrong: JSON.parse(row.wrong as string) as number[],
     unsolved: JSON.parse(row.unsolved as string) as number[],
+    graded: row.graded ? (JSON.parse(row.graded as string) as { answers: number[]; key: AnswerKey }) : null,
   };
 }
 
@@ -47,7 +51,7 @@ export function createPractice(kind: PracticeKind, target: string) {
   if (kind === "subject") {
     questions = pick(target as Subject, 5);
   } else {
-    const mix = subjectMix(EXAMS.find((e) => e.universityId === target)?.sections, 10);
+    const mix = subjectMix(EXAMS.find((e) => e.universityId === target)?.subjects, 10);
     questions = SUBJECTS.flatMap((s) => pick(s, mix[s]));
   }
   const id = randomUUID();

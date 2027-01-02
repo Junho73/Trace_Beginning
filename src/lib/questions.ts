@@ -572,5 +572,557 @@ export const QUESTION_BANK: Question[] = [
     ],
     "answer": 0,
     "explanation": "비평가들의 예측과 반대되는 결과가 이어지므로 Instead가 맞아요."
+  },
+  {
+    "id": "v11",
+    "subject": "vocabulary",
+    "instruction": "밑줄 친 단어와 의미가 가장 가까운 것을 고르세요.",
+    "prompt": "Smartphones have become so *ubiquitous* that even remote villages now rely on them for banking.",
+    "choices": [
+      "pervasive",
+      "scarce",
+      "reluctant",
+      "obsolete"
+    ],
+    "answer": 0,
+    "explanation": "ubiquitous는 ‘어디에나 있는, 널리 퍼진’이라는 뜻으로 pervasive와 가장 가까워요."
+  },
+  {
+    "id": "v12",
+    "subject": "vocabulary",
+    "instruction": "밑줄 친 단어와 의미가 가장 가까운 것을 고르세요.",
+    "prompt": "Planting coastal mangroves can help *mitigate* the destructive force of seasonal typhoons.",
+    "choices": [
+      "alleviate",
+      "provoke",
+      "imitate",
+      "disregard"
+    ],
+    "answer": 0,
+    "explanation": "mitigate는 ‘완화하다, 경감하다’라는 뜻이라 alleviate와 의미가 같아요."
+  },
+  {
+    "id": "v13",
+    "subject": "vocabulary",
+    "instruction": "밑줄 친 단어와 의미가 가장 가까운 것을 고르세요.",
+    "prompt": "Online fame often proves *ephemeral*, fading within days as audiences move on to new trends.",
+    "choices": [
+      "fleeting",
+      "abundant",
+      "elaborate",
+      "rigid"
+    ],
+    "answer": 0,
+    "explanation": "ephemeral은 ‘일시적인, 덧없이 사라지는’이라는 뜻으로 fleeting과 가까워요."
+  },
+  {
+    "id": "v14",
+    "subject": "vocabulary",
+    "instruction": "밑줄 친 단어와 의미가 가장 가까운 것을 고르세요.",
+    "prompt": "Although no formal pact was signed, the neighbors reached a *tacit* agreement to keep noise down after midnight.",
+    "choices": [
+      "unspoken",
+      "reckless",
+      "formal",
+      "frequent"
+    ],
+    "answer": 0,
+    "explanation": "tacit은 ‘암묵적인, 말로 하지 않은’이라는 뜻이므로 unspoken이 정답이에요."
+  },
+  {
+    "id": "v15",
+    "subject": "vocabulary",
+    "instruction": "밑줄 친 단어와 의미가 가장 가까운 것을 고르세요.",
+    "prompt": "The central bank raised interest rates to *bolster* investor confidence in the weakening currency.",
+    "choices": [
+      "reinforce",
+      "delay",
+      "conceal",
+      "abolish"
+    ],
+    "answer": 0,
+    "explanation": "bolster는 ‘강화하다, 북돋우다’라는 뜻으로 reinforce와 의미가 통해요."
+  },
+  {
+    "id": "v16",
+    "subject": "vocabulary",
+    "instruction": "밑줄 친 단어와 의미가 가장 가까운 것을 고르세요.",
+    "prompt": "The anthology brings together essays from *disparate* disciplines, ranging from astrophysics to medieval poetry.",
+    "choices": [
+      "dissimilar",
+      "uniform",
+      "urgent",
+      "modest"
+    ],
+    "answer": 0,
+    "explanation": "disparate는 ‘이질적인, 현저히 다른’이라는 뜻으로 dissimilar와 가까워요."
+  },
+  {
+    "id": "v17",
+    "subject": "vocabulary",
+    "instruction": "밑줄 친 단어와 의미가 가장 가까운 것을 고르세요.",
+    "prompt": "To *placate* frustrated commuters, the transit authority offered partial refunds for the delayed trains.",
+    "choices": [
+      "appease",
+      "confront",
+      "mislead",
+      "abandon"
+    ],
+    "answer": 0,
+    "explanation": "placate는 화난 사람을 ‘달래다, 진정시키다’라는 뜻이라 appease가 가장 적절해요."
+  },
+  {
+    "id": "v18",
+    "subject": "vocabulary",
+    "instruction": "밑줄 친 단어와 의미가 가장 가까운 것을 고르세요.",
+    "prompt": "The lecture was full of *esoteric* terminology that only specialists in quantum optics could follow.",
+    "choices": [
+      "obscure",
+      "familiar",
+      "ordinary",
+      "cheerful"
+    ],
+    "answer": 0,
+    "explanation": "esoteric은 ‘소수만 이해할 수 있는, 난해한’이라는 뜻으로 obscure와 가까워요."
+  },
+  {
+    "id": "v19",
+    "subject": "vocabulary",
+    "instruction": "밑줄 친 단어와 의미가 가장 가까운 것을 고르세요.",
+    "prompt": "Newly uncovered laboratory records *vindicated* the chemist, proving she had never falsified her measurements.",
+    "choices": [
+      "exonerated",
+      "accused",
+      "postponed",
+      "imitated"
+    ],
+    "answer": 0,
+    "explanation": "vindicate는 혐의나 의심에서 ‘결백을 입증하다, 정당화하다’라는 뜻으로 exonerate와 가장 가까워요."
+  },
+  {
+    "id": "v20",
+    "subject": "vocabulary",
+    "instruction": "밑줄 친 단어와 의미가 가장 가까운 것을 고르세요.",
+    "prompt": "Having already made up his mind, the manager gave the proposal only a *perfunctory* glance before rejecting it.",
+    "choices": [
+      "cursory",
+      "thorough",
+      "sincere",
+      "gradual"
+    ],
+    "answer": 0,
+    "explanation": "perfunctory는 ‘형식적인, 대충 하는’이라는 뜻으로 cursory(피상적인, 대강의)와 의미가 맞닿아요."
+  },
+  {
+    "id": "v21",
+    "subject": "vocabulary",
+    "instruction": "밑줄 친 단어와 의미가 가장 가까운 것을 고르세요.",
+    "prompt": "The panel highlighted the most *salient* findings of the five-year survey during its opening session.",
+    "choices": [
+      "prominent",
+      "hidden",
+      "outdated",
+      "peculiar"
+    ],
+    "answer": 0,
+    "explanation": "salient는 ‘두드러진, 핵심적인’이라는 뜻으로 prominent가 정답이에요."
+  },
+  {
+    "id": "v22",
+    "subject": "vocabulary",
+    "instruction": "밑줄 친 단어와 의미가 가장 가까운 것을 고르세요.",
+    "prompt": "Negotiations collapsed because both factions remained *intransigent* regarding the disputed border.",
+    "choices": [
+      "uncompromising",
+      "adaptable",
+      "courteous",
+      "indifferent"
+    ],
+    "answer": 0,
+    "explanation": "intransigent는 ‘비타협적인, 완고한’이라는 뜻으로 uncompromising과 같아요."
+  },
+  {
+    "id": "g13",
+    "subject": "grammar",
+    "instruction": "빈칸에 들어갈 가장 적절한 표현을 고르세요.",
+    "prompt": "The sidewalk is soaked and puddles are everywhere; it ___ heavily while we were asleep.",
+    "choices": [
+      "must have rained",
+      "should rain",
+      "had to rain",
+      "must rain"
+    ],
+    "answer": 0,
+    "explanation": "현재 보이는 단서로 과거 사실에 대해 강하게 추측할 때는 must have + 과거분사를 써요."
+  },
+  {
+    "id": "g14",
+    "subject": "grammar",
+    "instruction": "빈칸에 들어갈 가장 적절한 표현을 고르세요.",
+    "prompt": "The committee proposed a framework ___ regional hospitals can share diagnostic data securely.",
+    "choices": [
+      "through which",
+      "which",
+      "that",
+      "whom"
+    ],
+    "answer": 0,
+    "explanation": "빈칸 뒤에 주어, 동사, 목적어를 갖춘 완전한 절이 이어지므로 전치사 + 관계대명사 구조인 through which가 필요해요."
+  },
+  {
+    "id": "g15",
+    "subject": "grammar",
+    "instruction": "빈칸에 들어갈 가장 적절한 표현을 고르세요.",
+    "prompt": "The number of applicants seeking scholarships for the autumn semester ___ sharply over the past three years.",
+    "choices": [
+      "has risen",
+      "have risen",
+      "are rising",
+      "were risen"
+    ],
+    "answer": 0,
+    "explanation": "‘The number of + 복수명사’는 단수 취급하고, over the past three years와 어울리도록 현재완료 단수형 has risen을 써요."
+  },
+  {
+    "id": "g16",
+    "subject": "grammar",
+    "instruction": "빈칸에 들어갈 가장 적절한 표현을 고르세요.",
+    "prompt": "With the deadline rapidly ___, the design team canceled all nonessential meetings.",
+    "choices": [
+      "approaching",
+      "approached",
+      "approach",
+      "to approach"
+    ],
+    "answer": 0,
+    "explanation": "부대상황을 나타내는 ‘with + 목적어 + 분사’ 구문에서 deadline은 스스로 다가오는 능동 관계이므로 현재분사 approaching이 맞아요."
+  },
+  {
+    "id": "g17",
+    "subject": "grammar",
+    "instruction": "밑줄 친 부분 중 어법상 어색한 것을 고르세요.",
+    "prompt": "The internship requires candidates *to analyze* market trends, *drafting* concise summaries, and *present* findings to *senior* executives.",
+    "choices": [
+      "drafting",
+      "to analyze",
+      "present",
+      "senior"
+    ],
+    "answer": 0,
+    "explanation": "require + 목적어 + to부정사에 걸리는 병렬 구조이므로 analyze, draft, present가 나란히 와야 해서 drafting을 draft로 고쳐야 해요."
+  },
+  {
+    "id": "g18",
+    "subject": "grammar",
+    "instruction": "밑줄 친 부분 중 어법상 어색한 것을 고르세요.",
+    "prompt": "During the briefing, the director *discussed about* the budget cuts *that* the board *had approved* the *previous* week.",
+    "choices": [
+      "discussed about",
+      "that",
+      "had approved",
+      "previous"
+    ],
+    "answer": 0,
+    "explanation": "discuss는 목적어를 바로 취하는 타동사이므로 전치사 about을 쓰지 않고 discussed로 써야 해요."
+  },
+  {
+    "id": "g19",
+    "subject": "grammar",
+    "instruction": "빈칸에 들어갈 가장 적절한 표현을 고르세요.",
+    "prompt": "___ surprised the archaeologists most was the precision of the stone carvings beneath the ruins.",
+    "choices": [
+      "What",
+      "That",
+      "Which",
+      "Where"
+    ],
+    "answer": 0,
+    "explanation": "문장 전체의 주어 역할과 surprised의 주어 역할을 동시에 하면서 ‘~한 것’이라는 뜻이 되므로 선행사를 포함한 관계대명사 What이 맞아요."
+  },
+  {
+    "id": "g20",
+    "subject": "grammar",
+    "instruction": "빈칸에 들어갈 가장 적절한 표현을 고르세요.",
+    "prompt": "The battery life of the revised model is considerably longer than ___ of the earlier version.",
+    "choices": [
+      "that",
+      "those",
+      "it",
+      "one"
+    ],
+    "answer": 0,
+    "explanation": "비교 대상인 단수 명사구 the battery life를 대신하면서 뒤에 of구 수식을 받을 수 있는 대명사는 that이에요."
+  },
+  {
+    "id": "g21",
+    "subject": "grammar",
+    "instruction": "빈칸에 들어갈 가장 적절한 표현을 고르세요.",
+    "prompt": "No sooner had the ferry left the harbor ___ a dense fog settled over the bay.",
+    "choices": [
+      "than",
+      "when",
+      "then",
+      "that"
+    ],
+    "answer": 0,
+    "explanation": "‘~하자마자 곧 …하다’라는 뜻의 구문은 ‘No sooner had + 주어 + 과거분사 + than + 주어 + 과거동사’로 짝지어 써요."
+  },
+  {
+    "id": "l11",
+    "subject": "logic",
+    "instruction": "빈칸에 들어갈 가장 적절한 표현을 고르세요.",
+    "prompt": "The newly released memo failed to clarify the policy; on the contrary, it ___ confusion among department heads.",
+    "choices": [
+      "compounded",
+      "resolved",
+      "anticipated",
+      "dismissed"
+    ],
+    "answer": 0,
+    "explanation": "정책을 명확히 하지 못했고 반대로 혼란을 더 키웠다는 흐름이에요. compound는 ‘가중시키다, 악화시키다’라는 뜻이에요."
+  },
+  {
+    "id": "l12",
+    "subject": "logic",
+    "instruction": "빈칸에 들어갈 가장 적절한 표현을 고르세요.",
+    "prompt": "Because the volcanic island lies far from any major shipping lane, its ecosystem has remained largely ___ by human activity.",
+    "choices": [
+      "untouched",
+      "compromised",
+      "depleted",
+      "saturated"
+    ],
+    "answer": 0,
+    "explanation": "주요 항로에서 멀리 떨어져 있다는 원인 때문에 인간 활동의 영향을 거의 받지 않았다는 untouched가 자연스러워요."
+  },
+  {
+    "id": "l13",
+    "subject": "logic",
+    "instruction": "빈칸에 들어갈 가장 적절한 표현을 고르세요.",
+    "prompt": "Though once dismissed as a ___ pastime, competitive video gaming now draws stadium crowds and major corporate sponsors.",
+    "choices": [
+      "trivial",
+      "lucrative",
+      "universal",
+      "rigorous"
+    ],
+    "answer": 0,
+    "explanation": "지금은 대형 관중과 스폰서를 끌어모은다는 내용과 대조되려면 과거에 ‘하찮은’ 취미로 무시당했다는 trivial이 들어가야 해요."
+  },
+  {
+    "id": "l14",
+    "subject": "logic",
+    "instruction": "빈칸에 들어갈 가장 적절한 표현을 고르세요.",
+    "prompt": "The biologist refused to draw sweeping conclusions from a single trial, insisting that the pattern might be purely ___.",
+    "choices": [
+      "coincidental",
+      "deliberate",
+      "inevitable",
+      "chronic"
+    ],
+    "answer": 0,
+    "explanation": "한 번의 실험만으로 성급한 결론을 내리지 않은 이유는 그 결과가 단순한 ‘우연’일 수 있기 때문이므로 coincidental이 맞아요."
+  },
+  {
+    "id": "l15",
+    "subject": "logic",
+    "instruction": "빈칸에 들어갈 가장 적절한 표현을 고르세요.",
+    "prompt": "Initially hesitant to embrace the reform, veteran teachers eventually became its most ___ advocates once student engagement soared.",
+    "choices": [
+      "ardent",
+      "reluctant",
+      "skeptical",
+      "passive"
+    ],
+    "answer": 0,
+    "explanation": "처음에는 망설였지만 학생 참여도가 급증하자 결국 가장 ‘열렬한’ 지지자가 되었다는 흐름이라 ardent가 알맞아요."
+  },
+  {
+    "id": "l16",
+    "subject": "logic",
+    "instruction": "빈칸에 들어갈 가장 적절한 표현을 고르세요.",
+    "prompt": "To keep the archival manuscripts from deteriorating, curators store them in vaults with strictly ___ humidity levels.",
+    "choices": [
+      "regulated",
+      "erratic",
+      "arbitrary",
+      "excessive"
+    ],
+    "answer": 0,
+    "explanation": "고문서의 훼손을 막기 위해 습도가 엄격하게 ‘조절되는’ 보관실에 둔다는 문맥이므로 regulated가 정답이에요."
+  },
+  {
+    "id": "l17",
+    "subject": "logic",
+    "instruction": "빈칸에 들어갈 가장 적절한 표현을 고르세요.",
+    "prompt": "Even as the company's revenue surged, rising raw-material prices ___ its profit margins throughout the year.",
+    "choices": [
+      "undercut",
+      "widened",
+      "doubled",
+      "revived"
+    ],
+    "answer": 0,
+    "explanation": "매출이 급증했는데도 원자재 가격 상승이 이익률을 ‘깎아내렸다’는 대조 흐름이라 undercut이 가장 적절해요."
+  },
+  {
+    "id": "l18",
+    "subject": "logic",
+    "instruction": "빈칸에 들어갈 가장 적절한 표현을 고르세요.",
+    "prompt": "The historian warned against viewing the treaty in isolation, arguing that it was ___ by decades of quiet diplomacy.",
+    "choices": [
+      "preceded",
+      "erased",
+      "isolated",
+      "dismissed"
+    ],
+    "answer": 0,
+    "explanation": "조약을 고립된 사건으로 보지 말아야 하는 이유는 그 조약에 앞서 수십 년간의 물밑 외교가 ‘선행되었기’ 때문이에요."
+  },
+  {
+    "id": "l19",
+    "subject": "logic",
+    "instruction": "빈칸에 들어갈 가장 적절한 표현을 고르세요.",
+    "prompt": "During the emergency drill, employees moved with ___ efficiency, evacuating all twelve floors in under four minutes.",
+    "choices": [
+      "exemplary",
+      "sluggish",
+      "negligent",
+      "dubious"
+    ],
+    "answer": 0,
+    "explanation": "12개 층을 4분도 안 되어 대피시켰다는 구체적 성과에 어울리는 표현은 ‘모범적인’이라는 뜻의 exemplary예요."
+  },
+  {
+    "id": "l20",
+    "subject": "logic",
+    "instruction": "빈칸에 들어갈 가장 적절한 표현을 고르세요.",
+    "prompt": "Critics praised the director's restraint; where lesser filmmakers might rely on loud spectacle, she conveys grief through ___ glances and long silences.",
+    "choices": [
+      "subtle",
+      "theatrical",
+      "blatant",
+      "boisterous"
+    ],
+    "answer": 0,
+    "explanation": "감독의 절제미를 칭찬하며 요란한 볼거리와 대조하고 있으므로 ‘미묘한’ 눈빛을 뜻하는 subtle이 들어가야 해요."
+  },
+  {
+    "id": "l21",
+    "subject": "logic",
+    "instruction": "빈칸에 들어갈 가장 적절한 표현을 고르세요.",
+    "prompt": "The new privacy legislation imposes stiff penalties on firms that fail to ___ user data against unauthorized access.",
+    "choices": [
+      "safeguard",
+      "disclose",
+      "monetize",
+      "duplicate"
+    ],
+    "answer": 0,
+    "explanation": "무단 접근으로부터 사용자 데이터를 ‘보호하지’ 못한 기업에 강한 처벌을 부과한다는 내용이므로 safeguard가 맞아요."
+  },
+  {
+    "id": "l22",
+    "subject": "logic",
+    "instruction": "빈칸에 들어갈 가장 적절한 표현을 고르세요.",
+    "prompt": "His apology sounded sincere enough, yet his refusal to change any of his policies suggested that his remorse was merely ___.",
+    "choices": [
+      "performative",
+      "genuine",
+      "enduring",
+      "spontaneous"
+    ],
+    "answer": 0,
+    "explanation": "말로는 진심 같아 보였지만 정책을 전혀 바꾸지 않았다는 역접 흐름이므로 그의 후회가 ‘겉치레에 불과한’ 것이었다는 performative가 정답이에요."
+  },
+  {
+    "id": "r13",
+    "subject": "reading",
+    "instruction": "다음 글을 읽고 물음에 답하세요.",
+    "passage": "For centuries, sailors could estimate their latitude by measuring the angle of the sun or familiar stars above the horizon, yet determining longitude remained dangerously unreliable. Knowing how far east or west a vessel had traveled required comparing local noon with the exact time at a fixed home port, a difference of four minutes for every degree of longitude. Early pendulum clocks, accurate on dry land, lost their rhythm on pitching decks and reacted unpredictably to shifts in temperature and humidity. In the eighteenth century, a self-taught English carpenter named John Harrison spent decades designing marine chronometers that replaced fragile pendulums with spring-driven balances compensated for thermal expansion. His compact fourth model, completed in 1759, drifted by barely five seconds during a transatlantic voyage, finally turning long-distance ocean navigation into a calculable science.",
+    "prompt": "Why did early pendulum clocks fail to solve the problem of determining longitude at sea?",
+    "choices": [
+      "Their timekeeping was disrupted by ship motion as well as changes in temperature and humidity.",
+      "They could measure only local noon and could not display hours after sunset.",
+      "They drifted by five seconds each hour even when placed on stable land.",
+      "Their spring-driven balances expanded rapidly in cold northern oceans."
+    ],
+    "answer": 0,
+    "explanation": "본문에서 초기 진자시계는 흔들리는 갑판 위에서 박자를 잃고 온도와 습도 변화에도 예측하기 어렵게 반응했다고 직접 설명해요."
+  },
+  {
+    "id": "r14",
+    "subject": "reading",
+    "instruction": "다음 글을 읽고 물음에 답하세요.",
+    "passage": "When a small, isolated language disappears, humanity loses more than an unusual grammar or a collection of folk tales. Languages frequently encode decades of localized observation—specific terms for medicinal barks, seasonal wind patterns, or subtle shifts in soil fertility that outsiders have never cataloged. Linguists note that once speakers shift entirely to a dominant national tongue, these specialized vocabularies rarely survive the transition. Even when translations are attempted, literal equivalents tend to strip away the ecological context embedded in the original phrasing. Consequently, the loss of linguistic diversity is closely tied to the ___ of practical environmental knowledge. Documenting threatened languages before their final fluent speakers pass away therefore serves not only cultural preservation but also scientific inquiry into sustainable ways of living within fragile habitats.",
+    "prompt": "Which choice best fits the blank in the passage?",
+    "choices": [
+      "erosion",
+      "expansion",
+      "standardization",
+      "celebration"
+    ],
+    "answer": 0,
+    "explanation": "소수 언어가 사라지면 그 안에 담긴 생태적 어휘와 맥락도 함께 유실된다고 했으므로 ‘약화, 침식’을 뜻하는 erosion이 가장 알맞아요."
+  },
+  {
+    "id": "r16",
+    "subject": "reading",
+    "instruction": "다음 글을 읽고 물음에 답하세요.",
+    "passage": "Long before mechanical air conditioning reshaped modern skylines, builders across arid climates relied on passive design to keep interiors habitable. Thick stone or earthen walls absorbed intense midday heat slowly and released it after nightfall, flattening extreme temperature swings indoors. Narrow courtyards shaded neighboring facades from direct sun while encouraging cooler air to settle near ground level. High vents and wind towers exploited natural pressure differences, drawing warm stale air upward and pulling breezes across damp basins or shaded gardens. Today, as electricity demand for cooling climbs sharply in warming cities, architects are revisiting these regional techniques rather than dismissing them as relics. Paired with modern insulation and glazed windows, centuries-old strategies can trim a building's energy footprint substantially without sacrificing everyday comfort.",
+    "prompt": "What is the primary focus of the passage?",
+    "choices": [
+      "Traditional passive cooling methods remain relevant for reducing modern building energy use.",
+      "Air conditioning systems were originally invented in arid regions using wind towers.",
+      "Modern insulation has made courtyards and thick walls unnecessary in hot climates.",
+      "Historic earthen architecture cannot provide comfortable temperatures during hot afternoons."
+    ],
+    "answer": 0,
+    "explanation": "과거 건조 기후의 자연 냉방 기법들을 소개한 뒤, 오늘날에도 현대식 단열 기술과 결합해 에너지 사용을 줄이는 데 유용하다고 강조하는 글이에요."
+  },
+  {
+    "id": "r17",
+    "subject": "reading",
+    "instruction": "다음 글을 읽고 물음에 답하세요.",
+    "passage": "Stone monuments and royal tombs once dominated archaeological narratives, creating the impression that ancient history consisted largely of wars and rulers. In recent decades, however, microscopic chemical analysis has elevated a far humbler artifact: unglazed pottery shards discarded in ordinary household trash heaps. Because clay absorbs fats, oils, and resins during cooking or storage, traces of ancient liquids remain trapped inside vessel walls for millennia. By extracting these residues, researchers have reconstructed the diets of common laborers, traced olive oil shipments across maritime routes, and discovered fermented beverages previously unmentioned in written records. Unlike official inscriptions carved to glorify monarchs, kitchen waste preserves accidental honesty. Such findings reveal that everyday commerce and culinary habits linked distant communities far earlier and more intricately than surviving texts alone would suggest.",
+    "prompt": "What does the author imply about written historical records compared with pottery residues?",
+    "choices": [
+      "Written records often provide a narrower or more biased view of past societies than everyday artifacts do.",
+      "Written records accurately document every major trade route and beverage recipe of ancient times.",
+      "Pottery shards are useful only when paired with royal inscriptions found inside the same tomb.",
+      "Archaeologists now regard written inscriptions as entirely fabricated and unworthy of study."
+    ],
+    "answer": 0,
+    "explanation": "군주를 미화하는 공식 비문과 달리 주방 쓰레기 속 도자기 잔여물은 우연한 진실을 보존해 문자 기록이 놓친 일상 교류까지 보여 준다고 시사해요."
+  },
+  {
+    "id": "r20",
+    "subject": "reading",
+    "instruction": "다음 글을 읽고 물음에 답하세요.",
+    "passage": "During the sudden shift to remote work, enthusiasts predicted the permanent collapse of downtown offices, while skeptics warned that productivity and teamwork would quickly unravel. Several years of observation suggest a far less dramatic reality. For focused tasks such as drafting reports or writing code, many employees report higher output and welcome the hours saved from daily commuting. At the same time, informal mentoring, spontaneous problem-solving, and onboarding newcomers often suffer when colleagues interact solely through scheduled video calls. Consequently, a growing number of organizations have moved away from rigid all-or-nothing mandates toward hybrid schedules tailored to specific teams. Treating remote work as either an unqualified triumph or an unavoidable failure overlooks the practical trade-offs that shape how modern workplaces actually function.",
+    "prompt": "Which pair of adjectives best describes the author's tone in the passage?",
+    "choices": [
+      "Balanced and measured",
+      "Alarmist and urgent",
+      "Mocking and dismissive",
+      "Passionate and persuasive"
+    ],
+    "answer": 0,
+    "explanation": "원격근무의 장점과 한계를 모두 짚고 극단적인 평가를 경계하면서 절충안을 설명하고 있으므로 균형 잡히고 절제된 어조예요."
+  },
+  {
+    "id": "r22",
+    "subject": "reading",
+    "instruction": "다음 글을 읽고 물음에 답하세요.",
+    "passage": "When fur trappers removed beavers from vast stretches of North America centuries ago, few people anticipated how thoroughly the landscape would change. Beavers fell saplings and weave branches with mud to build dams across narrow streams, slowing rushing water into broad ponds and wetlands. These flooded basins act like giant sponges, trapping sediment, storing snowmelt through dry summers, and raising surrounding water tables. Because wetland vegetation resists fire better than parched grasses do, beaver-built meadows frequently remain green pockets even after nearby forests burn. Without those dams, streams carve deeper channels, drain surrounding soil, and carry away nutrients far more rapidly. Recognizing this cascading influence, conservation agencies now occasionally relocate beavers to degraded watersheds—treating the rodents not as nuisances to clear away, but as low-cost hydraulic engineers.",
+    "prompt": "What can be inferred about regions where beavers have been eliminated?",
+    "choices": [
+      "They are likely to retain less soil moisture and face greater vulnerability during droughts and wildfires.",
+      "They quickly develop broader ponds because streams no longer carry sediment away.",
+      "They experience fewer floods because deeper stream channels automatically absorb excess snowmelt.",
+      "They recover completely without human intervention once surrounding forests are replanted."
+    ],
+    "answer": 0,
+    "explanation": "비버 댐이 사라지면 토양이 말라 가고 영양분이 빠르게 유실되며 습지 초원이 주던 방화 효과도 약해지므로, 가뭄과 산불에 더 취약해질 것이라고 추론할 수 있어요."
   }
 ];

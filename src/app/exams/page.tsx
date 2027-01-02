@@ -16,7 +16,7 @@ export default async function ExamsPage({ searchParams }: PageProps<"/exams">) {
   const year = one("year");
   const admission = one("admission");
   const exams = EXAMS.filter(
-    (e) => e.universityId === university.id && (!year || String(e.year) === year) && (!admission || e.admission === admission),
+    (e) => e.universityId === university.id && (!year || String(e.year) === year) && (!admission || e.admission === "구분 없음" || e.admission === admission),
   );
   return (
     <div className="page">
@@ -29,25 +29,25 @@ export default async function ExamsPage({ searchParams }: PageProps<"/exams">) {
         검색 결과 {exams.length > 0 && <span className="text-green-800">{exams.length}건</span>}
       </h2>
       {exams.length ? (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[560px] bg-white text-left text-body">
+        <div>
+          <table className="w-full bg-white text-left text-body">
             <thead className="border-b border-gray-300 bg-gray-50 text-caption text-gray-700">
-              <tr className="h-12 *:px-4 *:font-medium md:*:px-8">
-                <th>학년도</th><th>전형</th><th>과목 및 유형</th><th>문항 수</th><th><span className="sr-only">선택</span></th>
+              <tr className="h-12 *:px-2 *:font-medium sm:*:px-4 md:*:px-8">
+                <th>학년도</th><th className="max-sm:hidden">전형</th><th>과목 및 유형</th><th className="max-sm:hidden">문항 수</th><th className="relative"><span className="sr-only">선택</span></th>
               </tr>
             </thead>
             <tbody>
               {exams.map((e) => (
-                <tr key={e.id} className="h-16 border-b border-gray-200 *:px-4 md:*:px-8">
+                <tr key={e.id} className="h-16 border-b border-gray-200 *:px-2 *:py-2 sm:*:px-4 md:*:px-8">
                   <td className="font-bold">{e.year}학년도</td>
-                  <td>{e.admission}</td>
-                  <td>{e.paper}</td>
-                  <td>{e.questionCount}문항</td>
+                  <td className="max-sm:hidden">{e.admission}</td>
+                  <td>{e.paper}<span className="block text-caption text-gray-600 sm:hidden">전형 {e.admission} · {e.subjects.length}문항</span></td>
+                  <td className="max-sm:hidden">{e.subjects.length}문항</td>
                   <td>
                     <Link
                       href={`/exams/${e.id}`}
                       aria-label={`${e.year}학년도 ${e.admission} ${e.paper} 선택`}
-                      className="flex h-10 w-20 items-center justify-center rounded-lg border border-transparent bg-gray-100 text-label font-medium text-gray-600 hover:bg-green-50 hover:text-green-800 active:border-green-500"
+                      className="flex h-10 w-16 items-center sm:w-20 justify-center rounded-lg border border-transparent bg-gray-100 text-label font-medium text-gray-600 hover:bg-green-50 hover:text-green-800 active:border-green-500"
                     >
                       선택
                     </Link>
@@ -58,9 +58,12 @@ export default async function ExamsPage({ searchParams }: PageProps<"/exams">) {
           </table>
         </div>
       ) : (
-        <EmptyState title="검색 결과가 없습니다" text="다른 검색어를 입력하거나 학년도·전형 필터를 변경해 주세요." />
+        <EmptyState
+          title="검색 결과가 없습니다"
+          text={year || admission ? "다른 검색어를 입력하거나 학년도·전형 필터를 변경해 주세요." : "이 대학의 영어 기출은 아직 준비하지 못했어요."}
+        />
       )}
-      <p className="mt-6 text-caption text-gray-600">학년도와 전형, 문항 수는 예시입니다.</p>
+      <p className="mt-6 text-caption text-gray-600">최근 4개년 인문계 영어 시험이에요. 확인하지 못한 학년도는 빠져 있어요. 전형이 ‘구분 없음’이면 시험지에 일반·학사 구분이 없는 시험이에요.</p>
     </div>
   );
 }

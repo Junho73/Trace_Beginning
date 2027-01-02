@@ -21,6 +21,8 @@ export function useStartPractice() {
   async function start(next: Request) {
     if (busy.current) return;
     busy.current = true;
+    // The waiting screen starts below the header, so the header has to be in view.
+    window.scrollTo(0, 0);
     setRequest(next);
     setFailed(false);
     try {
@@ -100,7 +102,7 @@ export function SubjectPracticeForm({ order, initial, recommended, button }: Loo
         if (subject) start({ kind: "subject", target: subject, name: SUBJECT_LABEL[subject] });
       }}
     >
-      <fieldset className="flex min-h-12 flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <fieldset className="flex min-h-12 min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <legend className="sr-only">연습할 영역</legend>
         {order.map((s) => (
           <label key={s} className="flex cursor-pointer items-center gap-2 py-2 text-label has-checked:font-bold">
