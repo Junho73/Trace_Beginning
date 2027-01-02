@@ -5,6 +5,7 @@ data
 .env*
 # documents never go into the image; the server reads them from the data volume
 **/keys.json
+**/questions.json
 **/answer-sheets
 **/*.pdf
 **/*.hwp
