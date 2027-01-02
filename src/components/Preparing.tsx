@@ -1,7 +1,9 @@
 import Image from "next/image";
+import { createPortal } from "react-dom";
 
+/** Rendered in the body: a card that lifts on hover would otherwise become the frame of this fixed screen. */
 export function Preparing({ info, title }: { info: string; title: string }) {
-  return (
+  return createPortal(
     <div role="status" className="fixed inset-x-0 top-(--top) bottom-0 z-20 flex flex-col items-center justify-center bg-page px-5 text-center">
       <p className="text-label font-medium text-gray-600">{info}</p>
       <p className="mt-2 text-title2 font-bold text-gray-700">{title}</p>
@@ -14,6 +16,7 @@ export function Preparing({ info, title }: { info: string; title: string }) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
