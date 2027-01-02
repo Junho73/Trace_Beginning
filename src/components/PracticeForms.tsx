@@ -6,6 +6,7 @@ import { resolveUniversity } from "@/lib/catalog";
 import { postJson } from "@/lib/client";
 import { SUBJECT_LABEL, type PracticeKind, type Subject } from "@/lib/types";
 import { Popup } from "./Popup";
+import { rememberUniversity } from "@/lib/recent";
 import { Preparing } from "./Preparing";
 import { UniversityField } from "./UniversityField";
 
@@ -68,7 +69,10 @@ export function UniversityPracticeForm({ initial = "", button }: Look & { initia
       onSubmit={(e) => {
         e.preventDefault();
         const university = resolveUniversity(text);
-        if (university) start({ kind: "university", target: university.id, name: university.name });
+        if (university) {
+          rememberUniversity(university.id);
+          start({ kind: "university", target: university.id, name: university.name });
+        }
         else {
           setInvalid(true);
           (document.activeElement as HTMLElement | null)?.blur();

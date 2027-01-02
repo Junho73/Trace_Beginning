@@ -3,13 +3,17 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { resolveUniversity } from "@/lib/catalog";
+import { rememberUniversity } from "@/lib/recent";
 import { UniversityField } from "./UniversityField";
 
 export function HomeSearch() {
   const router = useRouter();
   const [text, setText] = useState("");
   const [failed, setFailed] = useState(false);
-  const open = (id: string) => router.push(`/exams?university=${id}`);
+  const open = (id: string) => {
+    rememberUniversity(id);
+    router.push(`/exams?university=${id}`);
+  };
   return (
     <form
       className="w-full"

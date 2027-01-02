@@ -20,6 +20,7 @@ export const UNIVERSITIES: University[] = [
   { id: "dongguk", name: "동국대학교", shortName: "동국대" },
   { id: "myongji", name: "명지대학교", shortName: "명지대" },
   { id: "sogang", name: "서강대학교", shortName: "서강대" },
+  { id: "seoultech", name: "서울과학기술대학교", shortName: "서울과기대" },
   { id: "uos", name: "서울시립대학교", shortName: "서울시립대" },
   { id: "swu", name: "서울여자대학교", shortName: "서울여대" },
   { id: "skku", name: "성균관대학교", shortName: "성균관대" },
@@ -548,8 +549,9 @@ export const YEARS = [...new Set(EXAMS.map((e) => e.year))].sort((a, b) => b - a
 export const findUniversity = (id: string) => UNIVERSITIES.find((u) => u.id === id);
 export const findExam = (id: string) => EXAMS.find((e) => e.id === id);
 
-export function searchUniversities(text: string, limit = 4) {
+export function searchUniversities(text: string, limit = 6) {
   const query = text.trim();
+  if (!query) return [];
   return UNIVERSITIES.filter((u) => u.name.includes(query) || u.shortName.includes(query)).slice(0, limit);
 }
 
