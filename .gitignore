@@ -44,6 +44,7 @@ next-env.d.ts
 # documents and answers: this repository is public, so they stay on the server and are served by the API
 /data/
 keys.json
+questions.json
 answer-sheets/
 *.pdf
 *.hwp

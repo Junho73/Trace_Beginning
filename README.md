@@ -34,7 +34,7 @@
 
 ## 실행
 
-Node 24 이상과 pnpm이 필요해요. 환경 변수는 없어도 돼요.
+Node 24 이상과 pnpm이 필요해요. 환경 변수는 없어도 돼요. 연습문제와 자동 채점은 `data/`에 `questions.json`과 `keys.json`이 있어야 동작해요([문서와 정답 관리](#문서와-정답-관리)).
 
 ```bash
 pnpm install
@@ -43,7 +43,7 @@ pnpm dev        # http://localhost:3100
 
 | 환경 변수 | 기본값 | 뜻 |
 |---|---|---|
-| `DATA_DIR` | `./data` | SQLite, 정답(`keys.json`), 정답지 PDF를 두는 폴더 |
+| `DATA_DIR` | `./data` | SQLite, 정답(`keys.json`), 연습문제(`questions.json`), 정답지 PDF를 두는 폴더 |
 | `PORT` | `3100`(Docker) | 서버 포트 |
 
 ## 전체 구조
@@ -52,7 +52,7 @@ pnpm dev        # http://localhost:3100
 flowchart LR
   U[사용자 브라우저] -->|HTTPS| T[Cloudflare 터널<br/>trace-tunnel]
   T -->|Docker 내부망| W[Next.js 서버<br/>trace-web :3100]
-  W --> D[(trace_data 볼륨<br/>SQLite · 정답 · 정답지 PDF)]
+  W --> D[(trace_data 볼륨<br/>SQLite · 정답 · 연습문제 · 정답지 PDF)]
   U -.->|새 탭으로 이동| A[대학 입학처<br/>공식 게시글]
 ```
 
@@ -89,7 +89,7 @@ src/
   lib/
     catalog.ts    대학과 시험 목록
     keys.ts       데이터 폴더의 정답과 정답지를 읽음 (서버 코드에서만 import)
-    questions.ts  연습문제 은행
+    questions.ts  데이터 폴더의 연습문제를 읽고 형식을 검사
     score.ts      채점과 영역 분석 (순수 함수)
     store.ts      저장과 조회
     db.ts         SQLite 연결, 테이블 생성, 마이그레이션
@@ -111,7 +111,7 @@ flowchart TD
   J[(keys.json<br/>정답지 PDF)] --> K[keys.ts]
   K --> R
   K --> P
-  Q[questions.ts] --> ST
+  QJ[(questions.json)] --> Q[questions.ts] --> ST
 ```
 
 - **채점은 항상 서버에서 해요.** 연습문제를 푸는 동안에는 정답과 해설을 브라우저로 보내지 않아요.
@@ -186,6 +186,7 @@ erDiagram
 | `400` | 형식이나 번호가 잘못됨, 또는 정답표가 없는 시험의 자동 채점 요청 |
 | `404` | 없는 시험, 연습, 정답지 |
 | `429` | 하루 생성 한도 초과 |
+| `503` | 서버에 연습문제 파일이 없거나 형식이 잘못됨 |
 
 ## 기출과 정답표
 
@@ -218,7 +219,7 @@ flowchart LR
   B --> C[GPT가 정답을 모른 채 풀이]
   C -->|일치| D[Claude가 해설과 형식 검토]
   C -->|불일치| X[버림]
-  D --> E[questions.ts]
+  D --> E[questions.json]
   E --> F[대학별 영역 비율로 출제]
 ```
 
@@ -228,22 +229,24 @@ flowchart LR
 
 ## 문서와 정답 관리
 
-이 저장소는 공개예요. **정답과 우리가 만든 문서는 깃허브에 올리지 않고**, 서버의 데이터 폴더에 두고 API로만 내보내요.
+이 저장소는 공개예요. **정답, 연습문제와 우리가 만든 문서는 깃허브에 올리지 않고**, 서버의 데이터 폴더에 두고 API로만 내보내요.
 
 | 파일 | 내용 |
 |---|---|
 | `DATA_DIR/keys.json` | `{ "시험 ID": { "source": "official" 또는 "trace", "answers": "..." } }` |
+| `DATA_DIR/questions.json` | 연습문제와 해설. 영역마다 10문제 이상이어야 해요 |
 | `DATA_DIR/answer-sheets/<시험 ID>.pdf` | 이음편입 X 편입 TRACE 정답지 |
 
 - `answers`는 문항마다 한 글자예요. `1`~`9` 다음은 `a`(10번)부터 `k`(20번)이고, `0`은 미확정이에요.
 - 길이나 보기 번호가 시험과 맞지 않는 정답은 쓰지 않아요. 그 시험은 직접 기록 방식만 보여요.
 - 파일을 바꾸면 다시 배포하지 않아도 바로 반영돼요.
-- `.gitignore`와 `.dockerignore`가 `data/`, `keys.json`, PDF, 한글, 워드, 엑셀, 압축 파일을 막아요.
+- `.gitignore`와 `.dockerignore`가 `data/`, `keys.json`, `questions.json`, PDF, 한글, 워드, 엑셀, 압축 파일을 막아요.
 
 서버에 올리기:
 
 ```bash
 docker cp keys.json trace-web:/data/keys.json
+docker cp questions.json trace-web:/data/questions.json
 docker cp answer-sheets trace-web:/data/
 ```
 
@@ -280,7 +283,7 @@ curl http://127.0.0.1:3100/api/health
 ## 검사
 
 ```bash
-pnpm test        # 채점, 분석, 데이터 형식, 정답 파일, DB 마이그레이션
+pnpm test        # 채점, 분석, 데이터 형식, 정답 파일, 연습문제 파일, DB 마이그레이션
 pnpm typecheck
 pnpm lint
 pnpm build

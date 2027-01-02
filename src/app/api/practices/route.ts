@@ -11,5 +11,7 @@ export async function POST(request: Request) {
     (kind === "university" && typeof target === "string" && findUniversity(target));
   if (!valid) return Response.json({ error: "unknown practice target" }, { status: 400 });
   if (!allowCreate()) return tooMany();
-  return Response.json({ id: createPractice(kind, target) }, { status: 201 });
+  const id = createPractice(kind, target);
+  if (!id) return Response.json({ error: "questions are not available" }, { status: 503 });
+  return Response.json({ id }, { status: 201 });
 }

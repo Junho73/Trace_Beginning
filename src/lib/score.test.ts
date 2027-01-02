@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { EXAMS, findUniversity, resolveUniversity } from "./catalog.ts";
-import { QUESTION_BANK } from "./questions.ts";
 import { analyzeExam, analyzeTypes, checkAnswers, checkMarks, gradeExam, gradedOnly, gradePractice, subjectMix } from "./score.ts";
 import { DONT_KNOW, SUBJECTS, type Question } from "./types.ts";
 
@@ -76,25 +75,15 @@ test("subject mix always adds up", () => {
   for (const subjects of [undefined, ...EXAMS.map((e) => e.subjects)]) {
     const mix = subjectMix(subjects, 10);
     assert.equal(Object.values(mix).reduce((a, b) => a + b), 10);
-    for (const s of SUBJECTS) assert.ok(mix[s] <= QUESTION_BANK.filter((q) => q.subject === s).length);
+    for (const s of SUBJECTS) assert.ok(mix[s] <= 10);
   }
 });
 
 test("'모르겠어요' is graded as wrong", () => {
-  const q: Question = { ...QUESTION_BANK[0], answer: 2 };
+  const q: Question = { id: "q", subject: "vocabulary", instruction: "i", prompt: "p", choices: ["a", "b", "c", "d"], answer: 2, explanation: "e" };
   const result = gradePractice([q, q, q], [2, 0, DONT_KNOW]);
   assert.equal(result.correct, 1);
   assert.equal(result.total, 3);
-});
-
-test("question bank is well formed", () => {
-  assert.equal(new Set(QUESTION_BANK.map((q) => q.id)).size, QUESTION_BANK.length);
-  for (const q of QUESTION_BANK) {
-    assert.equal(new Set(q.choices).size, 4, q.id);
-    assert.ok(q.explanation && q.instruction && q.prompt, q.id);
-  }
-  // Enough for any school mix (up to 10 of one subject) and a 5-question drill.
-  for (const s of SUBJECTS) assert.ok(QUESTION_BANK.filter((q) => q.subject === s).length >= 10, s);
 });
 
 test("typed text resolves to one university or none", () => {

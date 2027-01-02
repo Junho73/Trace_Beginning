@@ -1,7 +1,7 @@
 import { randomInt, randomUUID } from "node:crypto";
 import { EXAMS } from "./catalog.ts";
 import { db } from "./db.ts";
-import { QUESTION_BANK } from "./questions.ts";
+import { questionBank } from "./questions.ts";
 import { subjectMix } from "./score.ts";
 import { SUBJECTS, type AnswerKey, type OpenQuestion, type PracticeKind, type Question, type Subject } from "./types.ts";
 
@@ -36,8 +36,8 @@ function shuffle<T>(items: T[]) {
   return list;
 }
 
-function pick(subject: Subject, count: number): Question[] {
-  return shuffle(QUESTION_BANK.filter((q) => q.subject === subject))
+function pick(bank: Question[], subject: Subject, count: number): Question[] {
+  return shuffle(bank.filter((q) => q.subject === subject))
     .slice(0, count)
     .map(({ choices, ...q }) => {
       const mixed = shuffle(choices);
@@ -45,14 +45,16 @@ function pick(subject: Subject, count: number): Question[] {
     });
 }
 
-/** The questions are stored with the set, so later edits to the bank never change a graded result. */
+/** The questions are stored with the set, so later edits to the bank never change a graded result. undefined when there is no usable bank. */
 export function createPractice(kind: PracticeKind, target: string) {
+  const bank = questionBank();
+  if (!bank) return undefined;
   let questions: Question[];
   if (kind === "subject") {
-    questions = pick(target as Subject, 5);
+    questions = pick(bank, target as Subject, 5);
   } else {
     const mix = subjectMix(EXAMS.find((e) => e.universityId === target)?.subjects, 10);
-    questions = SUBJECTS.flatMap((s) => pick(s, mix[s]));
+    questions = SUBJECTS.flatMap((s) => pick(bank, s, mix[s]));
   }
   const id = randomUUID();
   db()
