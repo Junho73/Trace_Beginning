@@ -490,7 +490,7 @@ const PAPERS: Omit<Exam, "subjects">[] = [
   },
   {
     id: "hansung-2024", universityId: "hansung", year: 2024, admission: "구분 없음", paper: "영어 A형", choiceCount: 4,
-    types: "mmmmmefjeeefejjegjhjlkllhgljjlhjihgjljlhlljjljhgjh",
+    types: "mmmmmefeeeefeeeegjhjlkllhgljjlhjihgjljlhlljjljhgjh",
     officialUrl: "https://enter.hansung.ac.kr/?m1=menu08&m2=board_detail&id=217957&name=sub03&board=entrance_data%2Fdownload",
   },
   {
